@@ -1,0 +1,56 @@
+{
+  "codigo": "modernizacion-proyectores",
+  "nombre": "Modernización de proyectores",
+  "tipo_activo": "proyector",
+  "estado_por_flujo": { "Transformar": "En proceso", "Sustituir": "Por sustituir", "Diagnosticar": "Por diagnosticar" },
+  "decision_por_resultado": { "Compatible": "Transformar", "No compatible": "Sustituir" },
+  "flujos_que_sustituyen": ["Sustituir"],
+  "fases_con_autorizacion": ["T06", "S05"],
+  "config": {
+    "sector": "Servicio en campo",
+    "unidad": "equipos",
+    "tipo_activo": "Proyector cinematográfico",
+    "modulos": ["proyectos", "activos", "ordenes", "agenda", "inventario", "costos", "reportes", "personal", "riesgos", "administracion"],
+    "niveles": [
+      { "clave": "pais", "nombre": "País" },
+      { "clave": "ciudad", "nombre": "Ciudad" },
+      { "clave": "sitio", "nombre": "Sitio" },
+      { "clave": "sala", "nombre": "Sala" }
+    ],
+    "nivel_sitio": "sitio",
+    "prefijo_nombre": "Cine demo ",
+    "estados": [
+      { "nombre": "Transformado", "tono": "hecho", "terminado": true },
+      { "nombre": "En proceso", "tono": "curso" },
+      { "nombre": "Por sustituir", "tono": "alerta" },
+      { "nombre": "Por diagnosticar", "tono": "pendiente" }
+    ],
+    "estado_programado": "Programada",
+    "dias_por_vencer": 30,
+    "existencia_minima": 3,
+    "aprobacion": { "fase": "S02", "titulo": "Sustituciones por aprobar", "detalle": "Esperan a coordinación técnica." }
+  },
+  "campos": {
+    "asset": [
+      ["modelo", "Modelo", "model.name", "text", true],
+      ["serie", "Serie", "serial", "text", true],
+      ["condicion", "Condición", "attributes.condicion", "text", true],
+      ["firmware", "Firmware", "attributes.firmware", "text", true],
+      ["horas", "Horas de operación", "attributes.horas", "integer", true],
+      ["instalacion", "Instalación", "installed_on", "date", true],
+      ["sitio", "Sitio", "site.name", "text", true],
+      ["motivo", "Motivo del diagnóstico", "assessment.reason", "text", false]
+    ],
+    "order": [
+      ["visita", "Visita", "visit.date", "date", false],
+      ["horario", "Horario", "visit.hours", "text", false],
+      ["tecnico", "Técnico", "visit.person", "text", false],
+      ["modelo", "Modelo", "model.name", "text", true],
+      ["objetivo", "Objetivo", "target_on", "date", false],
+      ["garantia", "Garantía", "warranty.status", "text", false],
+      ["condicion", "Condición", "attributes.condicion", "text", true],
+      ["costo", "Costo estimado", "cost.estimated", "money", false],
+      ["moneda", "Moneda", "project.currency", "text", true]
+    ]
+  }
+}

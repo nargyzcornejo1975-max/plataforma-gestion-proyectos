@@ -1,0 +1,741 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T04:18:16Z"
+ },
+ "title": "Trece propuestas de interfaz",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "A-guia.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 749,
+   "title": "A. Consola técnica: guía visual",
+   "expand": "fill"
+  },
+  "Main.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 1019,
+   "title": "A. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "A-proyectos.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 927,
+   "title": "A. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "A-activos.dc.html": {
+   "x": 4320,
+   "y": 0,
+   "w": 1360,
+   "h": 954,
+   "title": "A. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "A-movil.dc.html": {
+   "x": 5760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A. Consola técnica: campo"
+  },
+  "B-guia.dc.html": {
+   "x": 0,
+   "y": 1439,
+   "w": 1360,
+   "h": 762,
+   "title": "B. Informe ejecutivo: guía visual",
+   "expand": "fill"
+  },
+  "B-inicio.dc.html": {
+   "x": 1440,
+   "y": 1439,
+   "w": 1360,
+   "h": 1550,
+   "title": "B. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "B-proyectos.dc.html": {
+   "x": 2880,
+   "y": 1439,
+   "w": 1360,
+   "h": 1277,
+   "title": "B. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "B-activos.dc.html": {
+   "x": 4320,
+   "y": 1439,
+   "w": 1360,
+   "h": 897,
+   "title": "B. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "B-movil.dc.html": {
+   "x": 5760,
+   "y": 1439,
+   "w": 390,
+   "h": 844,
+   "title": "B. Informe ejecutivo: campo"
+  },
+  "C-guia.dc.html": {
+   "x": 0,
+   "y": 3409,
+   "w": 1360,
+   "h": 749,
+   "title": "C. Centro de operaciones: guía visual",
+   "expand": "fill"
+  },
+  "C-inicio.dc.html": {
+   "x": 1440,
+   "y": 3409,
+   "w": 1360,
+   "h": 1019,
+   "title": "C. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "C-proyectos.dc.html": {
+   "x": 2880,
+   "y": 3409,
+   "w": 1360,
+   "h": 754,
+   "title": "C. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "C-activos.dc.html": {
+   "x": 4320,
+   "y": 3409,
+   "w": 1360,
+   "h": 1000,
+   "title": "C. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "C-movil.dc.html": {
+   "x": 5760,
+   "y": 3409,
+   "w": 390,
+   "h": 844,
+   "title": "C. Centro de operaciones: campo"
+  },
+  "D-guia.dc.html": {
+   "x": 0,
+   "y": 4848,
+   "w": 1360,
+   "h": 749,
+   "title": "D. Espacio modular: guía visual",
+   "expand": "fill"
+  },
+  "D-inicio.dc.html": {
+   "x": 1440,
+   "y": 4848,
+   "w": 1360,
+   "h": 877,
+   "title": "D. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-proyectos.dc.html": {
+   "x": 2880,
+   "y": 4848,
+   "w": 1360,
+   "h": 839,
+   "title": "D. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-activos.dc.html": {
+   "x": 4320,
+   "y": 4848,
+   "w": 1360,
+   "h": 921,
+   "title": "D. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "D-movil.dc.html": {
+   "x": 5760,
+   "y": 4848,
+   "w": 390,
+   "h": 844,
+   "title": "D. Espacio modular: campo"
+  },
+  "E-guia.dc.html": {
+   "x": 0,
+   "y": 6189,
+   "w": 1360,
+   "h": 749,
+   "title": "E. Navegador por columnas: guía visual",
+   "expand": "fill"
+  },
+  "E-inicio.dc.html": {
+   "x": 1440,
+   "y": 6189,
+   "w": 1360,
+   "h": 939,
+   "title": "E. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "E-proyectos.dc.html": {
+   "x": 2880,
+   "y": 6189,
+   "w": 1360,
+   "h": 850,
+   "title": "E. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "E-activos.dc.html": {
+   "x": 4320,
+   "y": 6189,
+   "w": 1360,
+   "h": 901,
+   "title": "E. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "E-movil.dc.html": {
+   "x": 5760,
+   "y": 6189,
+   "w": 390,
+   "h": 844,
+   "title": "E. Navegador por columnas: campo"
+  },
+  "F-guia.dc.html": {
+   "x": 0,
+   "y": 7548,
+   "w": 1360,
+   "h": 749,
+   "title": "F. Planificador: guía visual",
+   "expand": "fill"
+  },
+  "F-inicio.dc.html": {
+   "x": 1440,
+   "y": 7548,
+   "w": 1360,
+   "h": 1319,
+   "title": "F. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "F-proyectos.dc.html": {
+   "x": 2880,
+   "y": 7548,
+   "w": 1360,
+   "h": 1135,
+   "title": "F. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "F-activos.dc.html": {
+   "x": 4320,
+   "y": 7548,
+   "w": 1360,
+   "h": 1232,
+   "title": "F. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "F-movil.dc.html": {
+   "x": 5760,
+   "y": 7548,
+   "w": 390,
+   "h": 844,
+   "title": "F. Planificador: campo"
+  },
+  "G-guia.dc.html": {
+   "x": 0,
+   "y": 9287,
+   "w": 1360,
+   "h": 762,
+   "title": "G. Hoja de trabajo: guía visual",
+   "expand": "fill"
+  },
+  "G-inicio.dc.html": {
+   "x": 1440,
+   "y": 9287,
+   "w": 1360,
+   "h": 1180,
+   "title": "G. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "G-proyectos.dc.html": {
+   "x": 2880,
+   "y": 9287,
+   "w": 1360,
+   "h": 1048,
+   "title": "G. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "G-activos.dc.html": {
+   "x": 4320,
+   "y": 9287,
+   "w": 1360,
+   "h": 1152,
+   "title": "G. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "G-movil.dc.html": {
+   "x": 5760,
+   "y": 9287,
+   "w": 390,
+   "h": 844,
+   "title": "G. Hoja de trabajo: campo"
+  },
+  "H-guia.dc.html": {
+   "x": 0,
+   "y": 10887,
+   "w": 1360,
+   "h": 762,
+   "title": "H. Bandeja de decisiones: guía visual",
+   "expand": "fill"
+  },
+  "H-inicio.dc.html": {
+   "x": 1440,
+   "y": 10887,
+   "w": 1360,
+   "h": 788,
+   "title": "H. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "H-proyectos.dc.html": {
+   "x": 2880,
+   "y": 10887,
+   "w": 1360,
+   "h": 1094,
+   "title": "H. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "H-activos.dc.html": {
+   "x": 4320,
+   "y": 10887,
+   "w": 1360,
+   "h": 988,
+   "title": "H. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "H-movil.dc.html": {
+   "x": 5760,
+   "y": 10887,
+   "w": 390,
+   "h": 844,
+   "title": "H. Bandeja de decisiones: campo"
+  },
+  "I-guia.dc.html": {
+   "x": 0,
+   "y": 12401,
+   "w": 1360,
+   "h": 762,
+   "title": "I. Modular contemporáneo: guía visual",
+   "expand": "fill"
+  },
+  "I-inicio.dc.html": {
+   "x": 1440,
+   "y": 12401,
+   "w": 1360,
+   "h": 900,
+   "title": "I. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "I-proyectos.dc.html": {
+   "x": 2880,
+   "y": 12401,
+   "w": 1360,
+   "h": 858,
+   "title": "I. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "I-activos.dc.html": {
+   "x": 4320,
+   "y": 12401,
+   "w": 1360,
+   "h": 890,
+   "title": "I. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "I-movil.dc.html": {
+   "x": 5760,
+   "y": 12401,
+   "w": 390,
+   "h": 844,
+   "title": "I. Modular contemporáneo: campo"
+  },
+  "J-guia.dc.html": {
+   "x": 0,
+   "y": 13721,
+   "w": 1360,
+   "h": 749,
+   "title": "J. Ingeniería avanzada: guía visual",
+   "expand": "fill"
+  },
+  "J-inicio.dc.html": {
+   "x": 1440,
+   "y": 13721,
+   "w": 1360,
+   "h": 1270,
+   "title": "J. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "J-proyectos.dc.html": {
+   "x": 2880,
+   "y": 13721,
+   "w": 1360,
+   "h": 1102,
+   "title": "J. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "J-activos.dc.html": {
+   "x": 4320,
+   "y": 13721,
+   "w": 1360,
+   "h": 1013,
+   "title": "J. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "J-movil.dc.html": {
+   "x": 5760,
+   "y": 13721,
+   "w": 390,
+   "h": 844,
+   "title": "J. Ingeniería avanzada: campo"
+  },
+  "K-guia.dc.html": {
+   "x": 0,
+   "y": 15411,
+   "w": 1360,
+   "h": 762,
+   "title": "K. Lujo tecnológico: guía visual",
+   "expand": "fill"
+  },
+  "K-inicio.dc.html": {
+   "x": 1440,
+   "y": 15411,
+   "w": 1360,
+   "h": 1117,
+   "title": "K. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "K-proyectos.dc.html": {
+   "x": 2880,
+   "y": 15411,
+   "w": 1360,
+   "h": 1415,
+   "title": "K. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "K-activos.dc.html": {
+   "x": 4320,
+   "y": 15411,
+   "w": 1360,
+   "h": 1008,
+   "title": "K. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "K-movil.dc.html": {
+   "x": 5760,
+   "y": 15411,
+   "w": 390,
+   "h": 844,
+   "title": "K. Lujo tecnológico: campo"
+  },
+  "L-guia.dc.html": {
+   "x": 0,
+   "y": 17246,
+   "w": 1360,
+   "h": 749,
+   "title": "L. Futurista inmersivo: guía visual",
+   "expand": "fill"
+  },
+  "L-inicio.dc.html": {
+   "x": 1440,
+   "y": 17246,
+   "w": 1360,
+   "h": 907,
+   "title": "L. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "L-proyectos.dc.html": {
+   "x": 2880,
+   "y": 17246,
+   "w": 1360,
+   "h": 907,
+   "title": "L. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "L-activos.dc.html": {
+   "x": 4320,
+   "y": 17246,
+   "w": 1360,
+   "h": 907,
+   "title": "L. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "L-movil.dc.html": {
+   "x": 5760,
+   "y": 17246,
+   "w": 390,
+   "h": 844,
+   "title": "L. Futurista inmersivo: campo"
+  },
+  "M-guia.dc.html": {
+   "x": 0,
+   "y": 18573,
+   "w": 1360,
+   "h": 749,
+   "title": "M. Modular ejecutivo: guía visual",
+   "expand": "fill"
+  },
+  "M-inicio.dc.html": {
+   "x": 1440,
+   "y": 18573,
+   "w": 1360,
+   "h": 993,
+   "title": "M. Inicio",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-proyectos.dc.html": {
+   "x": 2880,
+   "y": 18573,
+   "w": 1360,
+   "h": 1106,
+   "title": "M. Proyectos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-activos.dc.html": {
+   "x": 4320,
+   "y": 18573,
+   "w": 1360,
+   "h": 868,
+   "title": "M. Activos",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-movil.dc.html": {
+   "x": 5760,
+   "y": 18573,
+   "w": 390,
+   "h": 844,
+   "title": "M. Modular ejecutivo: campo"
+  },
+  "M-azul.dc.html": {
+   "x": 6230,
+   "y": 18573,
+   "w": 1360,
+   "h": 993,
+   "title": "M. Variante azul noche y bronce",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "M-verde.dc.html": {
+   "x": 7670,
+   "y": 18573,
+   "w": 1360,
+   "h": 993,
+   "title": "M. Variante verde inglés y cobre",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "A-guia.dc.html",
+  "A-proyectos.dc.html",
+  "A-activos.dc.html",
+  "A-movil.dc.html",
+  "B-guia.dc.html",
+  "B-inicio.dc.html",
+  "B-proyectos.dc.html",
+  "B-activos.dc.html",
+  "B-movil.dc.html",
+  "C-guia.dc.html",
+  "C-inicio.dc.html",
+  "C-proyectos.dc.html",
+  "C-activos.dc.html",
+  "C-movil.dc.html",
+  "D-guia.dc.html",
+  "D-inicio.dc.html",
+  "D-proyectos.dc.html",
+  "D-activos.dc.html",
+  "D-movil.dc.html",
+  "E-guia.dc.html",
+  "E-inicio.dc.html",
+  "E-proyectos.dc.html",
+  "E-activos.dc.html",
+  "E-movil.dc.html",
+  "F-guia.dc.html",
+  "F-inicio.dc.html",
+  "F-proyectos.dc.html",
+  "F-activos.dc.html",
+  "F-movil.dc.html",
+  "G-guia.dc.html",
+  "G-inicio.dc.html",
+  "G-proyectos.dc.html",
+  "G-activos.dc.html",
+  "G-movil.dc.html",
+  "H-guia.dc.html",
+  "H-inicio.dc.html",
+  "H-proyectos.dc.html",
+  "H-activos.dc.html",
+  "H-movil.dc.html",
+  "I-guia.dc.html",
+  "I-inicio.dc.html",
+  "I-proyectos.dc.html",
+  "I-activos.dc.html",
+  "I-movil.dc.html",
+  "J-guia.dc.html",
+  "J-inicio.dc.html",
+  "J-proyectos.dc.html",
+  "J-activos.dc.html",
+  "J-movil.dc.html",
+  "K-guia.dc.html",
+  "K-inicio.dc.html",
+  "K-proyectos.dc.html",
+  "K-activos.dc.html",
+  "K-movil.dc.html",
+  "L-guia.dc.html",
+  "L-inicio.dc.html",
+  "L-proyectos.dc.html",
+  "L-activos.dc.html",
+  "L-movil.dc.html",
+  "M-guia.dc.html",
+  "M-inicio.dc.html",
+  "M-proyectos.dc.html",
+  "M-activos.dc.html",
+  "M-movil.dc.html",
+  "M-azul.dc.html",
+  "M-verde.dc.html"
+ ],
+ "notes": {
+  "tA": {
+   "x": 0,
+   "y": -240,
+   "text": "A. Consola técnica",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tB": {
+   "x": 0,
+   "y": 1199,
+   "text": "B. Informe ejecutivo",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tC": {
+   "x": 0,
+   "y": 3169,
+   "text": "C. Centro de operaciones",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tD": {
+   "x": 0,
+   "y": 4608,
+   "text": "D. Espacio modular",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tE": {
+   "x": 0,
+   "y": 5949,
+   "text": "E. Navegador por columnas",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tF": {
+   "x": 0,
+   "y": 7308,
+   "text": "F. Planificador",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tG": {
+   "x": 0,
+   "y": 9047,
+   "text": "G. Hoja de trabajo",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tH": {
+   "x": 0,
+   "y": 10647,
+   "text": "H. Bandeja de decisiones",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tI": {
+   "x": 0,
+   "y": 12161,
+   "text": "I. Modular contemporáneo",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tJ": {
+   "x": 0,
+   "y": 13481,
+   "text": "J. Ingeniería avanzada",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tK": {
+   "x": 0,
+   "y": 15171,
+   "text": "K. Lujo tecnológico",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tL": {
+   "x": 0,
+   "y": 17006,
+   "text": "L. Futurista inmersivo",
+   "kind": "title1",
+   "maxW": 6150
+  },
+  "tM": {
+   "x": 0,
+   "y": 18333,
+   "text": "M. Modular ejecutivo",
+   "kind": "title1",
+   "maxW": 9030
+  }
+ },
+ "designSystems": []
+}

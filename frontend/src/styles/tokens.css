@@ -1,0 +1,38 @@
+/* Diseño aprobado el 2026-12-20: Andamio, en negro, blanco y naranja. Los grises solo acompañan. Cambiar la identidad es cambiar este archivo. */
+:root {
+  --fondo: #ffffff;
+  --panel: #ffffff;
+  --relleno: #efeff1;
+  --tinta: #141414;
+  --tinta-suave: #5c5c62;
+  --linea: #d9d9dc;
+  --acento: #ff6a13;
+  --sobre-acento: #111111; /* El blanco sobre el naranja no se lee bien. */
+  --primario: #141414;
+  --primario-encima: #3a3a3e;
+  --primario-profundo: #111111;
+  --sobre-primario: #ffffff;
+  --sobre-primario-suave: #c9c9ce;
+  --apoyo: #efeff1;
+  --foco: #141414;
+  --error: #b3261e;
+  --error-suave: #fbeae9;
+  --hecho: #ff6a13;
+  --sobre-hecho: #111111;
+  --curso: #141414;
+  --sobre-curso: #ffffff;
+  --alerta: #8c8c92;
+  --pendiente: #d0d0d4;
+  --aviso: #fff0e6;
+  /* Mapa de Agenda, estilo «Noche» (elegido el 2026-12-20): sigue a la barra negra para que el naranja resalte. */
+  --mapa-mar: #141414;
+  --mapa-tierra: #26262a;
+  --mapa-tierra-visitas: #3a3a3e;
+  --mapa-tierra-encima: #4c4c52;
+  --mapa-borde: #55555b;
+  --mapa-texto: #ffffff;
+  --radio: 6px;
+  --radio-control: 4px;
+  --radio-marca: 2px;
+  --letra: 'Libre Franklin Variable', Arial, sans-serif;
+}

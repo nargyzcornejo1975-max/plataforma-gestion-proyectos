@@ -1,0 +1,341 @@
+{
+  "plantilla": {
+    "nombre": "Terminales de tienda",
+    "config": {
+      "sector": "Comercio",
+      "unidad": "terminales",
+      "tipo_activo": "Terminal de cobro",
+      "modulos": ["proyectos", "activos", "ordenes", "agenda", "reportes", "personal"],
+      "niveles": [{"clave": "pais", "nombre": "País"}, {"clave": "ciudad", "nombre": "Ciudad"}, {"clave": "tienda", "nombre": "Tienda"}, {"clave": "caja", "nombre": "Caja"}],
+      "nivel_sitio": "tienda",
+      "estados": [
+        {"nombre": "Pendiente", "tono": "pendiente", "terminado": false},
+        {"nombre": "Actualizando", "tono": "curso", "terminado": false},
+        {"nombre": "Por reemplazar", "tono": "alerta", "terminado": false},
+        {"nombre": "En operación", "tono": "hecho", "terminado": true}
+      ],
+      "dias_por_vencer": 60,
+      "cierre": {"pruebas": ["Cobro de prueba", "Impresión del comprobante", "Sincronización con la tienda"], "evidencias": 1}
+    },
+    "campos": [
+      {"entidad": "project", "clave": "cadena", "etiqueta": "Cadena comercial", "fuente": "attributes.cadena", "tipo": "text", "obligatorio": true, "opciones": []},
+      {
+        "entidad": "project",
+        "clave": "horario",
+        "etiqueta": "Horario permitido para trabajar",
+        "fuente": "attributes.horario",
+        "tipo": "text",
+        "obligatorio": false,
+        "opciones": []
+      },
+      {"entidad": "asset", "clave": "modelo", "etiqueta": "Modelo", "fuente": "model.name", "tipo": "text", "obligatorio": true, "opciones": []},
+      {"entidad": "asset", "clave": "serie", "etiqueta": "Serie", "fuente": "serial", "tipo": "text", "obligatorio": true, "opciones": []},
+      {"entidad": "asset", "clave": "tienda", "etiqueta": "Tienda", "fuente": "site.name", "tipo": "text", "obligatorio": true, "opciones": []},
+      {"entidad": "asset", "clave": "instalacion", "etiqueta": "Instalación", "fuente": "installed_on", "tipo": "date", "obligatorio": false, "opciones": []},
+      {
+        "entidad": "asset",
+        "clave": "sistema",
+        "etiqueta": "Sistema operativo",
+        "fuente": "attributes.sistema",
+        "tipo": "choice",
+        "obligatorio": true,
+        "opciones": ["Windows 10", "Windows 11", "Android 13"]
+      },
+      {
+        "entidad": "asset",
+        "clave": "lector",
+        "etiqueta": "Lector de tarjetas",
+        "fuente": "attributes.lector",
+        "tipo": "choice",
+        "obligatorio": true,
+        "opciones": ["Banda y chip", "Chip y sin contacto"]
+      },
+      {"entidad": "asset", "clave": "cifrado", "etiqueta": "Cifrado vigente", "fuente": "attributes.cifrado", "tipo": "boolean", "obligatorio": false, "opciones": []},
+      {
+        "entidad": "asset",
+        "clave": "cobros_dia",
+        "etiqueta": "Cobros por día",
+        "fuente": "attributes.cobros_dia",
+        "tipo": "integer",
+        "obligatorio": false,
+        "opciones": []
+      },
+      {"entidad": "order", "clave": "visita", "etiqueta": "Visita", "fuente": "visit.date", "tipo": "date", "obligatorio": false, "opciones": []},
+      {"entidad": "order", "clave": "horario", "etiqueta": "Horario", "fuente": "visit.hours", "tipo": "text", "obligatorio": false, "opciones": []},
+      {"entidad": "order", "clave": "responsable", "etiqueta": "Responsable", "fuente": "visit.person", "tipo": "text", "obligatorio": false, "opciones": []}
+    ],
+    "flujos": [
+      {
+        "nombre": "Actualizar",
+        "estado": null,
+        "sustituye": false,
+        "fases": [
+          {"codigo": "A01", "nombre": "Revisión", "siguientes": ["A02"], "requiere_autorizacion": false},
+          {"codigo": "A02", "nombre": "Respaldo de datos", "siguientes": ["A03"], "requiere_autorizacion": false},
+          {"codigo": "A03", "nombre": "Instalación del sistema", "siguientes": ["A02", "A04"], "requiere_autorizacion": true},
+          {"codigo": "A04", "nombre": "Pruebas de cobro", "siguientes": ["A03", "A05"], "requiere_autorizacion": false},
+          {"codigo": "A05", "nombre": "Entregada", "siguientes": [], "requiere_autorizacion": false}
+        ]
+      },
+      {
+        "nombre": "Reemplazar",
+        "estado": "Por reemplazar",
+        "sustituye": true,
+        "fases": [
+          {"codigo": "C01", "nombre": "Pedido", "siguientes": ["C02"], "requiere_autorizacion": false},
+          {"codigo": "C02", "nombre": "Preparación", "siguientes": ["C03"], "requiere_autorizacion": false},
+          {"codigo": "C03", "nombre": "Cambio en tienda", "siguientes": ["C04"], "requiere_autorizacion": true},
+          {"codigo": "C04", "nombre": "Pruebas de cobro", "siguientes": ["C03", "C05"], "requiere_autorizacion": false},
+          {"codigo": "C05", "nombre": "Entregada", "siguientes": [], "requiere_autorizacion": false}
+        ]
+      }
+    ]
+  },
+  "proyecto": {
+    "nombre": "Renovación de terminales (demo)",
+    "clave": "TIENDAS-DEMO",
+    "inicio": "2027-02-01",
+    "fin": "2027-11-30",
+    "moneda": "MXN",
+    "atributos": {"cadena": "Cadena ficticia", "horario": "Antes de abrir la tienda"}
+  },
+  "activos": [
+    {
+      "clave": "TPV-001",
+      "serie": "DEMO-TPV-00001",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["México", "Ciudad de México", "Tienda demo Centro", "Caja 1"],
+      "instalado": "2024-02-15",
+      "prioridad": "Media",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 10", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 87}
+    },
+    {
+      "clave": "TPV-002",
+      "serie": "DEMO-TPV-00002",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["México", "Ciudad de México", "Tienda demo Centro", "Caja 2"],
+      "instalado": "2024-03-15",
+      "prioridad": "Baja",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 11", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 94}
+    },
+    {
+      "clave": "TPV-003",
+      "serie": "DEMO-TPV-00003",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 100",
+      "ubicacion": ["México", "Ciudad de México", "Tienda demo Centro", "Caja 3"],
+      "instalado": "2019-04-15",
+      "prioridad": "Alta",
+      "flujo": "Reemplazar",
+      "atributos": {"sistema": "Windows 10", "lector": "Banda y chip", "cifrado": false, "cobros_dia": 101}
+    },
+    {
+      "clave": "TPV-004",
+      "serie": "DEMO-TPV-00004",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["México", "Ciudad de México", "Tienda demo Centro", "Caja 4"],
+      "instalado": "2024-05-15",
+      "prioridad": "Media",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 11", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 108}
+    },
+    {
+      "clave": "TPV-005",
+      "serie": "DEMO-TPV-00005",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["México", "Ciudad de México", "Tienda demo Sur", "Caja 1"],
+      "instalado": "2024-06-15",
+      "prioridad": "Baja",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 10", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 115}
+    },
+    {
+      "clave": "TPV-006",
+      "serie": "DEMO-TPV-00006",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 100",
+      "ubicacion": ["México", "Ciudad de México", "Tienda demo Sur", "Caja 2"],
+      "instalado": "2019-07-15",
+      "prioridad": "Alta",
+      "flujo": "Reemplazar",
+      "atributos": {"sistema": "Windows 11", "lector": "Banda y chip", "cifrado": false, "cobros_dia": 122}
+    },
+    {
+      "clave": "TPV-007",
+      "serie": "DEMO-TPV-00007",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["México", "Ciudad de México", "Tienda demo Sur", "Caja 3"],
+      "instalado": "2024-08-15",
+      "prioridad": "Media",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 10", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 129}
+    },
+    {
+      "clave": "TPV-008",
+      "serie": "DEMO-TPV-00008",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["México", "Ciudad de México", "Tienda demo Sur", "Caja 4"],
+      "instalado": "2024-09-15",
+      "prioridad": "Baja",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 11", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 136}
+    },
+    {
+      "clave": "TPV-009",
+      "serie": "DEMO-TPV-00009",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 100",
+      "ubicacion": ["México", "Guadalajara", "Tienda demo Occidente", "Caja 1"],
+      "instalado": "2019-01-15",
+      "prioridad": "Alta",
+      "flujo": "Reemplazar",
+      "atributos": {"sistema": "Windows 10", "lector": "Banda y chip", "cifrado": false, "cobros_dia": 143}
+    },
+    {
+      "clave": "TPV-010",
+      "serie": "DEMO-TPV-00010",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["México", "Guadalajara", "Tienda demo Occidente", "Caja 2"],
+      "instalado": "2024-02-15",
+      "prioridad": "Media",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 11", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 150}
+    },
+    {
+      "clave": "TPV-011",
+      "serie": "DEMO-TPV-00011",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["México", "Guadalajara", "Tienda demo Occidente", "Caja 3"],
+      "instalado": "2024-03-15",
+      "prioridad": "Baja",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 10", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 157}
+    },
+    {
+      "clave": "TPV-012",
+      "serie": "DEMO-TPV-00012",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 100",
+      "ubicacion": ["México", "Guadalajara", "Tienda demo Occidente", "Caja 4"],
+      "instalado": "2019-04-15",
+      "prioridad": "Alta",
+      "flujo": "Reemplazar",
+      "atributos": {"sistema": "Windows 11", "lector": "Banda y chip", "cifrado": false, "cobros_dia": 164}
+    },
+    {
+      "clave": "TPV-013",
+      "serie": "DEMO-TPV-00013",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["Guatemala", "Ciudad de Guatemala", "Tienda demo Zona 10", "Caja 1"],
+      "instalado": "2024-05-15",
+      "prioridad": "Media",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 10", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 171}
+    },
+    {
+      "clave": "TPV-014",
+      "serie": "DEMO-TPV-00014",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["Guatemala", "Ciudad de Guatemala", "Tienda demo Zona 10", "Caja 2"],
+      "instalado": "2024-06-15",
+      "prioridad": "Baja",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 11", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 178}
+    },
+    {
+      "clave": "TPV-015",
+      "serie": "DEMO-TPV-00015",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 100",
+      "ubicacion": ["Guatemala", "Ciudad de Guatemala", "Tienda demo Zona 10", "Caja 3"],
+      "instalado": "2019-07-15",
+      "prioridad": "Alta",
+      "flujo": "Reemplazar",
+      "atributos": {"sistema": "Windows 10", "lector": "Banda y chip", "cifrado": false, "cobros_dia": 185}
+    },
+    {
+      "clave": "TPV-016",
+      "serie": "DEMO-TPV-00016",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["Guatemala", "Ciudad de Guatemala", "Tienda demo Zona 10", "Caja 4"],
+      "instalado": "2024-08-15",
+      "prioridad": "Media",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 11", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 192}
+    },
+    {
+      "clave": "TPV-017",
+      "serie": "DEMO-TPV-00017",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["Costa Rica", "San José", "Tienda demo Sabana", "Caja 1"],
+      "instalado": "2024-09-15",
+      "prioridad": "Baja",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 10", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 199}
+    },
+    {
+      "clave": "TPV-018",
+      "serie": "DEMO-TPV-00018",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 100",
+      "ubicacion": ["Costa Rica", "San José", "Tienda demo Sabana", "Caja 2"],
+      "instalado": "2019-01-15",
+      "prioridad": "Alta",
+      "flujo": "Reemplazar",
+      "atributos": {"sistema": "Windows 11", "lector": "Banda y chip", "cifrado": false, "cobros_dia": 206}
+    },
+    {
+      "clave": "TPV-019",
+      "serie": "DEMO-TPV-00019",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["Costa Rica", "San José", "Tienda demo Sabana", "Caja 3"],
+      "instalado": "2024-02-15",
+      "prioridad": "Media",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 10", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 213}
+    },
+    {
+      "clave": "TPV-020",
+      "serie": "DEMO-TPV-00020",
+      "fabricante": "Fabricante ficticio",
+      "modelo": "Cobro 300",
+      "ubicacion": ["Costa Rica", "San José", "Tienda demo Sabana", "Caja 4"],
+      "instalado": "2024-03-15",
+      "prioridad": "Baja",
+      "flujo": "Actualizar",
+      "atributos": {"sistema": "Windows 11", "lector": "Chip y sin contacto", "cifrado": true, "cobros_dia": 220}
+    }
+  ],
+  "ordenes": [
+    {"activo": "TPV-001", "motivo": "Programa de renovación", "pasos": 1},
+    {"activo": "TPV-002", "motivo": "Programa de renovación", "pasos": 2},
+    {"activo": "TPV-003", "motivo": "Programa de renovación", "pasos": 0},
+    {"activo": "TPV-005", "motivo": "Programa de renovación", "pasos": 2},
+    {"activo": "TPV-006", "motivo": "Programa de renovación", "pasos": 0},
+    {"activo": "TPV-007", "motivo": "Programa de renovación", "pasos": 1},
+    {"activo": "TPV-009", "motivo": "Programa de renovación", "pasos": 0},
+    {"activo": "TPV-010", "motivo": "Programa de renovación", "pasos": 1},
+    {"activo": "TPV-011", "motivo": "Programa de renovación", "pasos": 2},
+    {"activo": "TPV-013", "motivo": "Programa de renovación", "pasos": 1},
+    {"activo": "TPV-014", "motivo": "Programa de renovación", "pasos": 2},
+    {"activo": "TPV-015", "motivo": "Programa de renovación", "pasos": 0},
+    {"activo": "TPV-017", "motivo": "Programa de renovación", "pasos": 2},
+    {"activo": "TPV-018", "motivo": "Programa de renovación", "pasos": 0},
+    {"activo": "TPV-019", "motivo": "Programa de renovación", "pasos": 1}
+  ]
+}

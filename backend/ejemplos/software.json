@@ -1,0 +1,148 @@
+{
+  "plantilla": {
+    "nombre": "Desarrollo de software",
+    "config": {
+      "sector": "Software",
+      "unidad": "tareas",
+      "tipo_activo": "Sin activos",
+      "modulos": ["proyectos", "ordenes", "reportes"],
+      "estados": [
+        {"nombre": "Por hacer", "tono": "pendiente", "terminado": false},
+        {"nombre": "En curso", "tono": "curso", "terminado": false},
+        {"nombre": "Publicada", "tono": "hecho", "terminado": true}
+      ],
+      "cierre": {"pruebas": ["Pruebas automáticas", "Revisión de otra persona"], "evidencias": 1}
+    },
+    "campos": [
+      {"entidad": "project", "clave": "repositorio", "etiqueta": "Repositorio", "fuente": "attributes.repositorio", "tipo": "text", "obligatorio": false, "opciones": []},
+      {
+        "entidad": "order",
+        "clave": "area",
+        "etiqueta": "Área",
+        "fuente": "attributes.area",
+        "tipo": "choice",
+        "obligatorio": true,
+        "opciones": ["Interfaz", "Servidor", "Calidad"]
+      },
+      {"entidad": "order", "clave": "horas", "etiqueta": "Horas estimadas", "fuente": "attributes.horas", "tipo": "number", "obligatorio": false, "opciones": []},
+      {"entidad": "order", "clave": "limite", "etiqueta": "Fecha límite", "fuente": "attributes.limite", "tipo": "date", "obligatorio": false, "opciones": []},
+      {
+        "entidad": "order",
+        "clave": "criterio",
+        "etiqueta": "Criterio de aceptación",
+        "fuente": "attributes.criterio",
+        "tipo": "text",
+        "obligatorio": true,
+        "opciones": []
+      }
+    ],
+    "flujos": [
+      {
+        "nombre": "Función nueva",
+        "estado": null,
+        "sustituye": false,
+        "fases": [
+          {"codigo": "N01", "nombre": "Definición", "siguientes": ["N02"], "requiere_autorizacion": false},
+          {"codigo": "N02", "nombre": "Desarrollo", "siguientes": ["N03"], "requiere_autorizacion": false},
+          {"codigo": "N03", "nombre": "Revisión", "siguientes": ["N02", "N04"], "requiere_autorizacion": false},
+          {"codigo": "N04", "nombre": "Preparar publicación", "siguientes": ["N03", "N05"], "requiere_autorizacion": true},
+          {"codigo": "N05", "nombre": "Publicada", "siguientes": [], "requiere_autorizacion": false}
+        ]
+      },
+      {
+        "nombre": "Corrección",
+        "estado": null,
+        "sustituye": false,
+        "fases": [
+          {"codigo": "E01", "nombre": "Reproducir el error", "siguientes": ["E02"], "requiere_autorizacion": false},
+          {"codigo": "E02", "nombre": "Corregir", "siguientes": ["E03"], "requiere_autorizacion": false},
+          {"codigo": "E03", "nombre": "Verificar", "siguientes": ["E02", "E04"], "requiere_autorizacion": false},
+          {"codigo": "E04", "nombre": "Publicada", "siguientes": [], "requiere_autorizacion": false}
+        ]
+      }
+    ]
+  },
+  "proyecto": {
+    "nombre": "Portal de clientes (demo)",
+    "clave": "SOFTWARE-DEMO",
+    "inicio": "2027-03-01",
+    "fin": "2027-10-29",
+    "moneda": "MXN",
+    "atributos": {"repositorio": "Repositorio ficticio"}
+  },
+  "activos": [],
+  "ordenes": [
+    {
+      "titulo": "Iniciar sesión con correo",
+      "flujo": "Función nueva",
+      "prioridad": "Alta",
+      "atributos": {"area": "Servidor", "horas": 16, "limite": "2027-07-09", "criterio": "Una clave incorrecta no revela si el correo existe."},
+      "motivo": "Plan inicial",
+      "pasos": 2
+    },
+    {
+      "titulo": "Consultar el historial de pedidos",
+      "flujo": "Función nueva",
+      "prioridad": "Alta",
+      "atributos": {"area": "Interfaz", "horas": 24, "limite": "2027-07-16", "criterio": "Muestra los pedidos de los últimos 12 meses."},
+      "motivo": "Plan inicial",
+      "pasos": 1
+    },
+    {
+      "titulo": "Descargar una factura",
+      "flujo": "Función nueva",
+      "prioridad": "Media",
+      "atributos": {"area": "Servidor", "horas": 12, "limite": "2027-07-23", "criterio": "El archivo corresponde al pedido elegido."},
+      "motivo": "Plan inicial",
+      "pasos": 1
+    },
+    {
+      "titulo": "Cambiar la dirección de entrega",
+      "flujo": "Función nueva",
+      "prioridad": "Media",
+      "atributos": {"area": "Interfaz", "horas": 10, "limite": "2027-07-30", "criterio": "No cambia los pedidos ya enviados."},
+      "motivo": "Plan inicial",
+      "pasos": 0
+    },
+    {
+      "titulo": "Recibir avisos por correo",
+      "flujo": "Función nueva",
+      "prioridad": "Baja",
+      "atributos": {"area": "Servidor", "horas": 18, "limite": "2027-08-13", "criterio": "Cada persona puede desactivarlos."},
+      "motivo": "Plan inicial",
+      "pasos": 0
+    },
+    {
+      "titulo": "Medir el tiempo de carga",
+      "flujo": "Función nueva",
+      "prioridad": "Baja",
+      "atributos": {"area": "Calidad", "horas": 8, "limite": "2027-08-20", "criterio": "La página inicial abre en menos de 2 segundos."},
+      "motivo": "Plan inicial",
+      "pasos": 0
+    },
+    {
+      "titulo": "El total no incluye el descuento",
+      "flujo": "Corrección",
+      "prioridad": "Alta",
+      "atributos": {"area": "Servidor", "horas": 4, "limite": "2027-07-02", "criterio": "El total coincide con la factura."},
+      "motivo": "Plan inicial",
+      "pasos": 2
+    },
+    {
+      "titulo": "El menú se corta en el teléfono",
+      "flujo": "Corrección",
+      "prioridad": "Media",
+      "atributos": {"area": "Interfaz", "horas": 3, "limite": "2027-07-05", "criterio": "Se ve completo a 360 px."},
+      "motivo": "Plan inicial",
+      "pasos": 1
+    },
+    {
+      "titulo": "La búsqueda distingue acentos",
+      "flujo": "Corrección",
+      "prioridad": "Baja",
+      "atributos": {"area": "Servidor", "horas": 5, "limite": "2027-07-12", "criterio": "«México» y «Mexico» dan lo mismo."},
+      "motivo": "Plan inicial",
+      "pasos": 0
+    }
+  ]
+}

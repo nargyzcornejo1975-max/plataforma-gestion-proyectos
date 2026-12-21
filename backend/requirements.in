@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+psycopg[binary]
+argon2-cffi
+openpyxl
+python-dotenv
+tzdata
+pytest
+httpx
